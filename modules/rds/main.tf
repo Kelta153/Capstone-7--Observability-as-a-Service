@@ -42,6 +42,7 @@ resource "aws_db_instance" "main" {
   password = var.db_password
 
   db_subnet_group_name   = aws_db_subnet_group.main.name
+  parameter_group_name = aws_db_parameter_group.main.name
   vpc_security_group_ids = [var.rds_sg_id]
 
   multi_az            = false
@@ -60,5 +61,34 @@ resource "aws_db_instance" "main" {
 
   tags = {
     Name = "${var.project_name}-db"
+  }
+}
+
+resource "aws_db_parameter_group" "main" {
+  name   = "${var.project_name}-mysql-params"
+  family = "mysql8.0"
+
+  parameter {
+    name  = "general_log"
+    value = "1"
+  }
+
+  parameter {
+    name  = "slow_query_log"
+    value = "1"
+  }
+
+  parameter {
+    name  = "long_query_time"
+    value = "1"
+  }
+
+  parameter {
+    name  = "log_output"
+    value = "FILE"
+  }
+
+  tags = {
+    Name = "${var.project_name}-mysql-params"
   }
 }

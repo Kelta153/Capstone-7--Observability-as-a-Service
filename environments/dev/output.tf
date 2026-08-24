@@ -45,3 +45,11 @@ output "internal_alb_dns_name" {
 output "ecs_cluster_name" {
   value = module.ecs.cluster_name
 }
+
+output "logs_bucket_name" {
+  value = module.log_pipeline.bucket_name
+}
+
+output "firehose_stream_name" {
+  value = module.log_pipeline.firehose_stream_name
+}

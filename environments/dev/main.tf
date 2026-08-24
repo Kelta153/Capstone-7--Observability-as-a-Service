@@ -89,3 +89,17 @@ module "ec2_web" {
   internal_alb_dns_name = module.alb_internal.alb_dns_name
   project_name          = "observability-capstone"
 }
+
+module "log_pipeline" {
+  source = "../../modules/log-pipeline"
+
+  project_name                   = "observability-capstone"
+  ec2_web_access_log_group_name  = module.ec2_web.web_access_log_group_name
+  ec2_web_error_log_group_name   = module.ec2_web.web_error_log_group_name
+  ecs_app_log_group_name         = module.ecs.log_group_name
+  rds_log_group_names = [
+    "/aws/rds/instance/observability-capstone-db/error",
+    "/aws/rds/instance/observability-capstone-db/general",
+    "/aws/rds/instance/observability-capstone-db/slowquery",
+  ]
+}

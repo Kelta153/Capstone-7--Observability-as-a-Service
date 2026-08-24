@@ -38,6 +38,24 @@ resource "aws_iam_instance_profile" "web" {
   role = aws_iam_role.web.name
 }
 
+resource "aws_cloudwatch_log_group" "web_access" {
+  name              = "/ec2/${var.project_name}-web/access"
+  retention_in_days = 14
+
+  tags = {
+    Name = "${var.project_name}-web-access-logs"
+  }
+}
+
+resource "aws_cloudwatch_log_group" "web_error" {
+  name              = "/ec2/${var.project_name}-web/error"
+  retention_in_days = 14
+
+  tags = {
+    Name = "${var.project_name}-web-error-logs"
+  }
+}
+
 # User data: installs Nginx as reverse proxy + CloudWatch Agent, configured to forward to internal ALB
 locals {
   user_data = <<-EOF
