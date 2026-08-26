@@ -53,3 +53,7 @@ output "logs_bucket_name" {
 output "firehose_stream_name" {
   value = module.log_pipeline.firehose_stream_name
 }
+
+output "dashboard_url" {
+  value = "https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=${module.monitoring.dashboard_name}"
+}

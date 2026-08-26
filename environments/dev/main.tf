@@ -103,3 +103,15 @@ module "log_pipeline" {
     "/aws/rds/instance/observability-capstone-db/slowquery",
   ]
 }
+
+module "monitoring" {
+  source = "../../modules/monitoring"
+
+  project_name        = "observability-capstone"
+  ecs_cluster_name     = module.ecs.cluster_name
+  ecs_service_name     = "observability-capstone-service"
+  alb_arn_suffix       = module.alb_public.alb_arn_suffix
+  target_group_arn_suffix = module.alb_public.target_group_arn_suffix
+  ecs_log_group_name   = module.ecs.log_group_name
+  notification_email   = var.notification_email
+}

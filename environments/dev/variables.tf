@@ -9,3 +9,8 @@ variable "db_password" {
   type        = string
   sensitive   = true
 }
+
+variable "notification_email" {
+  description = "Email address for on-call alarm notifications"
+  type        = string
+}
