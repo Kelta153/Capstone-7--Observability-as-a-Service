@@ -1,7 +1,7 @@
 # Destination bucket for all archived logs
 resource "aws_s3_bucket" "logs" {
   bucket = "${var.project_name}-logs-${data.aws_caller_identity.current.account_id}"
-
+  force_destroy = true # allow auto-deletion of all objects when destroying the bucket
   tags = {
     Name = "${var.project_name}-logs"
   }
